@@ -1,0 +1,18 @@
+{
+  "title": "AWS VPN",
+  "connected": "Connected",
+  "disconnected": "Disconnected",
+  "connecting": "Connecting…",
+  "waiting": "Complete SSO in your browser",
+  "unknown": "Status unavailable",
+  "connect": "Connect",
+  "disconnect": "Disconnect",
+  "refresh": "Refresh",
+  "empty": "No VPN profiles found. Open AWS VPN Client to add one.",
+  "missing": "AWS VPN Client 6 or later is required.",
+  "gui": "Open AWS Client",
+  "hint": "Sign in through your browser. No AWS window needed.",
+  "error": "AWS VPN command failed. Open the client for details.",
+  "sso": "Browser SSO",
+  "disconnecting": "Disconnecting…"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "semir.aws-vpn",
+  "name": "AWS VPN",
+  "version": "0.2.0",
+  "author": "Semir",
+  "license": "MIT",
+  "description": "AWS Client VPN with browser SSO and connection controls using the official AWS CLI.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "AWS VPN",
+    "category": "Network",
+    "defaultSection": "right",
+    "allowMultiple": false,
+    "defaults": {
+      "refreshIntervalSec": 5
+    },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 5,
+        "max": 60,
+        "defaultValue": 5
+      }
+    ]
+  }
+}

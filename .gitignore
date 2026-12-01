@@ -1,0 +1,11 @@
+package/
+__pycache__/
+*.py[cod]
+*.deb
+*.pkg.tar.*
+*.ovpn
+*.pem
+*.key
+*.log
+.env
+.env.*

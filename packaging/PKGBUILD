@@ -1,0 +1,24 @@
+pkgname=awsvpnclient
+pkgver=6.2.0
+pkgrel=1
+pkgdesc='AWS VPN Client with official SSO-capable CLI (locally packaged)'
+arch=('x86_64')
+url='https://aws.amazon.com/vpn/'
+license=('custom')
+depends=('gtk3' 'nss' 'libxss' 'libxtst' 'alsa-lib' 'libdrm' 'mesa' 'libnotify' 'xdg-utils')
+options=('!strip' '!debug')
+install=awsvpnclient.install
+source=("awsvpnclient-$pkgver.deb::https://d20adtppz83p9s.cloudfront.net/GTK/$pkgver/awsvpnclient_amd64.deb")
+sha256sums=('2779a8af748addc2e6f5061c8ea89ec9f7cb00a6f455af3a3da17dcf8b40abb7')
+package() {
+  bsdtar -xf "$srcdir/data.tar.gz" -C "$pkgdir"
+  install -Dm644 "$pkgdir/etc/systemd/system/aws-client-vpn-daemon.service" "$pkgdir/usr/lib/systemd/system/aws-client-vpn-daemon.service"
+  rm -r "$pkgdir/etc"
+  rm -r "$pkgdir/usr/local"
+  chmod 750 "$pkgdir/opt/awsvpnclient/aws-client-vpn-daemon"
+  chmod 755 "$pkgdir/opt/awsvpnclient/"{aws-vpn-client,aws-vpn-client-agent,launch-vpn-client.sh,'AWS VPN Client',chrome_crashpad_handler}
+  find "$pkgdir/opt/awsvpnclient/dns" -type f -exec chmod 750 {} +
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s /opt/awsvpnclient/aws-vpn-client "$pkgdir/usr/bin/aws-vpn-client"
+  install -Dm644 "$pkgdir/opt/awsvpnclient/LICENSE" "$pkgdir/usr/share/licenses/awsvpnclient/LICENSE"
+}

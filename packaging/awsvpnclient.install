@@ -1,0 +1,19 @@
+pre_upgrade() {
+  systemctl stop awsvpnclient.service 2>/dev/null || true
+  systemctl disable awsvpnclient.service 2>/dev/null || true
+  systemctl stop aws-client-vpn-daemon.service 2>/dev/null || true
+}
+post_install() {
+  install -dm700 /var/lib/awsvpnclient
+  systemctl daemon-reload
+  systemctl enable --now aws-client-vpn-daemon.service
+}
+post_upgrade() {
+  post_install
+}
+pre_remove() {
+  systemctl disable --now aws-client-vpn-daemon.service
+}
+post_remove() {
+  systemctl daemon-reload
+}
